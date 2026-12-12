@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Second Spin Thrift</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- internal CSS -->
+  <style>
+    h2 { color: #1f4d3a; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="hero">
+  <span class="l1" data-split>THRIFT</span>
+  <span class="l2" data-split>til you drop</span>
+</h1>
+  <p>Pre-loved clothes, books and odd little treasures.</p>
+  <style>
+    
+  </style>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="shop.html">Shop &#9662;</a>
+        <ul class="sub">
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="banner">
+  <h2>Christmas Sale</h2>
+  <p>Every jacket at <strong>half price</strong> This week only.</p>
+  <span class="sticker">50% off</span>
+</section>
+<div class="page-bg">
+<main>
+  <section>
+    <h2>Why buy second hand?</h2>
+    <p>Every piece here already had <em>one</em> life. We wash it, fix it and give it a second one.</p>
+    <ul>
+      <li>Cheaper than new</li>
+      <li>Less waste going to landfill</li>
+      <li>Nobody else will have the same shirt</li>
+    </ul>
+    <p><a href="shop.html">See this week's finds</a></p>
+    <p>Shop by section: <a href="men.html">Men</a> | <a href="women.html">Women</a></p>
+  </section>
+
+  <section id="audio">
+    <h2>Shop playlist</h2>
+    <p>What's playing in the store right now:</p>
+    <audio id="ad" src="ad.mp3"></audio>
+    <div class="player">
+      <button onclick="playAd()">&#9654; Play</button>
+      <button onclick="pauseAd()">&#10074;&#10074; Pause</button>
+      <button onclick="stopAd()">&#9632; Stop</button>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer>
+  <p>&copy; 2026 Second Spin Thrift. Made by Tirth &amp; Rakkshit.</p>
+  <p id="today"></p>
+</footer>
+
+<!-- embedded JavaScript -->
+<script>
+  let d = new Date();
+  document.getElementById("today").innerHTML = "Today is " + d.toDateString();
+</script>
+<!-- external JavaScript -->
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const t=el.textContent;
+  el.textContent='';
+  [...t].forEach((c,i)=>{
+    const s=document.createElement('span');
+    s.className='char';
+    s.style.setProperty('--i',i);
+    s.style.setProperty('--r',Math.random()*90-45);
+    s.innerHTML=c===' '?'&nbsp;':'<i>'+c+'</i>';
+    el.appendChild(s);
+  });
+});
+</script>
+</body>
+</html>
