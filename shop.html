@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Second Spin Thrift</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- internal CSS -->
+  <style>
+    h2 { color: #1f4d3a; }
+  </style>
+</head>
+<body>
+
+<header>
+ <h1 class="hero">
+  <span class="l1" data-split>THRIFT</span>
+  <span class="l2" data-split>til you drop</span>
+</h1>
+  <p>Pre-loved clothes, books and odd little treasures.</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop &#9662;</a>
+        <ul class="sub">
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Shop by section</h2>
+    <div class="cat-row">
+      <a href="men.html" class="cat-box men-box">
+        <h3>Men</h3>
+        <p>Shirts, jeans, shoes and watches</p>
+      </a>
+      <a href="women.html" class="cat-box women-box">
+        <h3>Women</h3>
+        <p>Dresses, kurtis, bags and scarves</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>This week's finds</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="Photo1.jpeg" alt="Denim jacket">
+        <h3>Faded denim jacket</h3>
+        <p>Size M, barely worn.</p>
+        <span class="tag">&#8377;450</span>
+      </article>
+      <article class="card">
+        <img src="book.webp" alt="Old books">
+        <h3>Bundle of 5 novels</h3>
+        <p>Paperbacks, good condition.</p>
+        <span class="tag">&#8377;200</span>
+      </article>
+      <article class="card">
+        <img src="ols camera.jpg" alt="Film camera">
+        <h3>Old film camera</h3>
+        <p>Works, needs a new strap.</p>
+        <span class="tag">&#8377;1200</span>
+      </article>
+      <article class="card">
+        <img src="photo2.jpeg" alt="Sunglasses">
+        <h3>Prada Sunglasses</h3>
+        <p>Original.</p>
+        <span class="tag">&#8377;300</span>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Second Spin Thrift. Made by a FYIT student.</p>
+  <p id="today"></p>
+</footer>
+
+<!-- embedded JavaScript -->
+<script>
+  let d = new Date();
+  document.getElementById("today").innerHTML = "Today is " + d.toDateString();
+</script>
+<!-- external JavaScript -->
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const t=el.textContent;
+  el.textContent='';
+  [...t].forEach((c,i)=>{
+    const s=document.createElement('span');
+    s.className='char';
+    s.style.setProperty('--i',i);
+    s.style.setProperty('--r',Math.random()*90-45);
+    s.innerHTML=c===' '?'&nbsp;':'<i>'+c+'</i>';
+    el.appendChild(s);
+  });
+});
+</script>
+</body>
+</html>

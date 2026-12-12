@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Second Spin Thrift</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- internal CSS -->
+  <style>
+    h2 { color: #1f4d3a; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="hero">
+  <span class="l1" data-split>THRIFT</span>
+  <span class="l2" data-split>til you drop</span>
+</h1>
+  <p>Pre-loved clothes, books and odd little treasures.</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop &#9662;</a>
+        <ul class="sub">
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Sell your old stuff to us</h2>
+    <form onsubmit="return sendForm()">
+      <label for="name">Your name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email">
+
+      <label for="phone">Phone</label>
+      <input type="number" id="phone">
+
+      <label for="cat">What are you selling?</label>
+      <select id="cat">
+        <option>Clothes</option>
+        <option>Books</option>
+        <option>Electronics</option>
+      </select>
+
+      <p>Condition:</p>
+      <input type="radio" name="cond" id="new"><label for="new" class="inl">Like new</label>
+      <input type="radio" name="cond" id="used"><label for="used" class="inl">Used</label>
+
+      <p>
+        <input type="checkbox" id="pickup"><label for="pickup" class="inl">I want home pickup</label>
+      </p>
+
+      <label for="date">Drop-off date</label>
+      <input type="date" id="date">
+
+      <label for="photo">Upload a photo</label>
+      <input type="file" id="photo">
+
+      <label for="msg">Anything else?</label>
+      <textarea id="msg" rows="4"></textarea>
+
+      <input type="submit" value="Send">
+      <input type="reset" value="Clear">
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Second Spin Thrift. Made by a FYIT student.</p>
+  <p id="today"></p>
+</footer>
+
+<!-- embedded JavaScript -->
+<script>
+  let d = new Date();
+  document.getElementById("today").innerHTML = "Today is " + d.toDateString();
+</script>
+<!-- external JavaScript -->
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const t=el.textContent;
+  el.textContent='';
+  [...t].forEach((c,i)=>{
+    const s=document.createElement('span');
+    s.className='char';
+    s.style.setProperty('--i',i);
+    s.style.setProperty('--r',Math.random()*90-45);
+    s.innerHTML=c===' '?'&nbsp;':'<i>'+c+'</i>';
+    el.appendChild(s);
+  });
+});
+</script>
+</body>
+</html>

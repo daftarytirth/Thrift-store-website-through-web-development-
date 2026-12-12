@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men | Second Spin Thrift</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- internal CSS -->
+  <style>
+    h2 { color: #1f4d3a; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="hero">
+  <span class="l1" data-split>THRIFT</span>
+  <span class="l2" data-split>til you drop</span>
+</h1>
+  <p>Pre-loved clothes, books and odd little treasures.</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop &#9662;</a>
+        <ul class="sub">
+          <li><a href="men.html">Men</a></li>
+          <li><a href="women.html">Women</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <p class="crumb"><a href="shop.html">Shop</a> &gt; Men</p>
+  <section>
+    <h2>Men's Collection</h2>
+    <p>Shirts, jeans, shoes and watches for guys.</p>
+    <div class="grid">
+      <article class="card">
+        <img src="photo 3.jpeg" alt="sweatshirt">
+        <h3>Checked cotton sweatshirt</h3>
+        <p>Size L, soft and faded.</p>
+        <span class="tag">&#8377;250</span>
+      </article>
+      <article class="card">
+        <img src="Pants.jpeg" alt="Pants">
+        <h3>Straight fit pants</h3>
+        <p>Waist 32, Beige.</p>
+        <span class="tag">&#8377;350</span>
+      </article>
+      <article class="card">
+        <img src="photo4.jpeg" alt="White-blue sneakers">
+        <h3>White-blue sneakers</h3>
+        <p>Size 9, cleaned.</p>
+        <span class="tag">&#8377;600</span>
+      </article>
+      <article class="card">
+        <img src="Watch.jpeg" alt="Wrist watch">
+        <h3>Steel wrist watch</h3>
+        <p>Working, new battery.</p>
+        <span class="tag">&#8377;500</span>
+      </article>
+    </div>
+  </section>
+  <p><a href="women.html">See the Women's collection</a></p>
+</main>
+<footer>
+  <p>&copy; 2026 Second Spin Thrift. Made by a FYIT student.</p>
+  <p id="today"></p>
+</footer>
+
+<!-- embedded JavaScript -->
+<script>
+  let d = new Date();
+  document.getElementById("today").innerHTML = "Today is " + d.toDateString();
+</script>
+<!-- external JavaScript -->
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('[data-split]').forEach(el=>{
+  const t=el.textContent;
+  el.textContent='';
+  [...t].forEach((c,i)=>{
+    const s=document.createElement('span');
+    s.className='char';
+    s.style.setProperty('--i',i);
+    s.style.setProperty('--r',Math.random()*90-45);
+    s.innerHTML=c===' '?'&nbsp;':'<i>'+c+'</i>';
+    el.appendChild(s);
+  });
+});
+</script>
+</body>
+</html>
